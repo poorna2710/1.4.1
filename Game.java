@@ -1,4 +1,4 @@
-public class Game extends GameGUI {
+public class Game extends GameGUI1 {
   public GameGUI() {
   }
   public void createBoard() {
