@@ -100,7 +100,12 @@ public class EscapeRoom
           score++; // reward a good move
         }
       }
-
+	  else if (input.equals("replay"))
+      {
+        System.out.println("score=" + score); // show the score
+        System.out.println("steps=" + game.getSteps()); // show the steps
+        score += game.replay(); // reset board
+      }
       // show the score after each command
       System.out.println("score=" + score);
     
