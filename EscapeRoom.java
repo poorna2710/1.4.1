@@ -60,6 +60,49 @@ public class EscapeRoom
       String input = UserInput.getValidInput(validCommands);
 
 	    /* process user commands*/
+
+      // Basic movement: move the player one space (m pixels)
+      // movePlayer returns a penalty (negative number) if the player
+      // hits a wall or goes off the grid, otherwise it returns 0
+      if (input.equals("right") || input.equals("r"))
+      {
+        int result = game.movePlayer(m, 0);
+        score += result;
+        if (result == 0)
+        {
+          score++; // reward a good move
+        }
+      }
+      else if (input.equals("left") || input.equals("l"))
+      {
+        int result = game.movePlayer(-m, 0);
+        score += result;
+        if (result == 0)
+        {
+          score++; // reward a good move
+        }
+      }
+      else if (input.equals("up") || input.equals("u"))
+      {
+        int result = game.movePlayer(0, -m);
+        score += result;
+        if (result == 0)
+        {
+          score++; // reward a good move
+        }
+      }
+      else if (input.equals("down") || input.equals("d"))
+      {
+        int result = game.movePlayer(0, m);
+        score += result;
+        if (result == 0)
+        {
+          score++; // reward a good move
+        }
+      }
+
+      // show the score after each command
+      System.out.println("score=" + score);
     
       /* uncomment when user quits */
       // play = false;
