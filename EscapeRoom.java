@@ -61,16 +61,14 @@ public class EscapeRoom
 
 	    /* process user commands*/
 
-      // Basic movement: move the player one space (m pixels)
-      // movePlayer returns a penalty (negative number) if the player
-      // hits a wall or goes off the grid, otherwise it returns 0
+      // Move one space
       if (input.equals("right") || input.equals("r"))
       {
         int result = game.movePlayer(m, 0);
         score += result;
         if (result == 0)
         {
-          score++; // reward a good move
+          score++; // add a point
         }
       }
       else if (input.equals("left") || input.equals("l"))
@@ -79,7 +77,7 @@ public class EscapeRoom
         score += result;
         if (result == 0)
         {
-          score++; // reward a good move
+          score++; // add a point
         }
       }
       else if (input.equals("up") || input.equals("u"))
@@ -88,7 +86,7 @@ public class EscapeRoom
         score += result;
         if (result == 0)
         {
-          score++; // reward a good move
+          score++; // add a point
         }
       }
       else if (input.equals("down") || input.equals("d"))
@@ -97,7 +95,7 @@ public class EscapeRoom
         score += result;
         if (result == 0)
         {
-          score++; // reward a good move
+          score++; // add a point
         }
       }
 	  else if (input.equals("replay"))
@@ -106,7 +104,45 @@ public class EscapeRoom
         System.out.println("steps=" + game.getSteps()); // show the steps
         score += game.replay(); // reset board
       }
-      // show the score after each command
+      // Jump two spaces
+      else if (input.equals("jump") || input.equals("jr"))
+      {
+        int result = game.movePlayer(m * 2, 0);
+        score += result;
+        if (result == 0)
+        {
+          score++; // add a point
+        }
+      }
+      else if (input.equals("jumpleft") || input.equals("jl"))
+      {
+        int result = game.movePlayer(-m * 2, 0);
+        score += result;
+        if (result == 0)
+        {
+          score++; // add a point
+        }
+      }
+      else if (input.equals("jumpup") || input.equals("ju"))
+      {
+        int result = game.movePlayer(0, -m * 2);
+        score += result;
+        if (result == 0)
+        {
+          score++; // add a point
+        }
+      }
+      else if (input.equals("jumpdown") || input.equals("jd"))
+      {
+        int result = game.movePlayer(0, m * 2);
+        score += result;
+        if (result == 0)
+        {
+          score++; // add a point
+        }
+      }
+
+      // Show the score
       System.out.println("score=" + score);
     
       /* uncomment when user quits */
