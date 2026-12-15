@@ -5,8 +5,6 @@
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
-import java.util.Scanner;
-
 /**
  * Create an escape room game where the player must navigate
  * to the other side of the screen in the fewest steps, while
@@ -45,26 +43,20 @@ public class EscapeRoom
     
     int score = 0;
 
-    Scanner in = new Scanner(System.in);
-    String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
-    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "spring", "s", "quit", "q", "replay", "help", "?"};
-  
     // set up game
     boolean play = true;
     while (play)
     {
-
-      // get user command and validate
+      // get user command
       System.out.print("Enter command:");
-      String input = UserInput.getValidInput(validCommands);
-
-	    /* process user commands*/
+      String input = UserInput.getLine().toLowerCase();
 
       // Move one space
       if (input.equals("right") || input.equals("r"))
       {
-        int result = game.movePlayer(m, 0);
+        px = m;
+        py = 0;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -73,7 +65,9 @@ public class EscapeRoom
       }
       else if (input.equals("left") || input.equals("l"))
       {
-        int result = game.movePlayer(-m, 0);
+        px = -m;
+        py = 0;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -82,7 +76,9 @@ public class EscapeRoom
       }
       else if (input.equals("up") || input.equals("u"))
       {
-        int result = game.movePlayer(0, -m);
+        px = 0;
+        py = -m;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -91,35 +87,22 @@ public class EscapeRoom
       }
       else if (input.equals("down") || input.equals("d"))
       {
-        int result = game.movePlayer(0, m);
+        px = 0;
+        py = m;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
           score++; // add a point
         }
       }
-	  else if (input.equals("replay"))
-      {
-        System.out.println("score=" + score); // show the score
-        System.out.println("steps=" + game.getSteps()); // show the steps
-        score += game.replay(); // reset board
-      }
-		// quit: end the game loop
-        else if (input.equals("quit") || input.equals("q"))
-        {
-          play = false;
-        }
-        // help: show all commands, score does not change
-        else if (input.equals("help") || input.equals("?"))
-        {
-          System.out.println("right (r), left (l), up (u), down (d)");
-          System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
-          System.out.println("pickup (p), spring (s), replay, quit (q), help (?)");
-        }
+
       // Jump two spaces
       else if (input.equals("jump") || input.equals("jr"))
       {
-        int result = game.movePlayer(m * 2, 0);
+        px = m * 2;
+        py = 0;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -128,7 +111,9 @@ public class EscapeRoom
       }
       else if (input.equals("jumpleft") || input.equals("jl"))
       {
-        int result = game.movePlayer(-m * 2, 0);
+        px = -m * 2;
+        py = 0;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -137,7 +122,9 @@ public class EscapeRoom
       }
       else if (input.equals("jumpup") || input.equals("ju"))
       {
-        int result = game.movePlayer(0, -m * 2);
+        px = 0;
+        py = -m * 2;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
@@ -146,18 +133,22 @@ public class EscapeRoom
       }
       else if (input.equals("jumpdown") || input.equals("jd"))
       {
-        int result = game.movePlayer(0, m * 2);
+        px = 0;
+        py = m * 2;
+        int result = game.movePlayer(px, py);
         score += result;
         if (result == 0)
         {
           score++; // add a point
         }
       }
+
       // Pick up a prize
       else if (input.equals("pickup") || input.equals("p"))
       {
         score += game.pickupPrize();
       }
+
       // Spring a trap
       else if (input.equals("spring") || input.equals("s"))
       {
@@ -171,12 +162,36 @@ public class EscapeRoom
           score -= 5; // lose points
         }
       }
-        // invalid command: lose 5 points
-        else
-        {
-          score -= 5;
-          System.out.println("Invalid command. Type help to see the commands.");
-        }
+
+      // Replay: show score and steps, then reset the board
+      else if (input.equals("replay"))
+      {
+        System.out.println("score=" + score);
+        System.out.println("steps=" + game.getSteps());
+        score += game.replay();
+      }
+
+      // Quit: end the game
+      else if (input.equals("quit") || input.equals("q"))
+      {
+        play = false;
+      }
+
+      // Help: show all commands, score does not change
+      else if (input.equals("help") || input.equals("?"))
+      {
+        System.out.println("right (r), left (l), up (u), down (d)");
+        System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
+        System.out.println("pickup (p), spring (s), replay, quit (q), help (?)");
+      }
+
+      // Invalid command: lose 5 points
+      else
+      {
+        score -= 5;
+        System.out.println("Invalid command. Type help to see the commands.");
+      }
+
       // Show the score
       System.out.println("score=" + score);
     }
@@ -187,5 +202,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
