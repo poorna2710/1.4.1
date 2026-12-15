@@ -153,6 +153,11 @@ public class EscapeRoom
           score++; // add a point
         }
       }
+      // Pick up a prize
+      else if (input.equals("pickup") || input.equals("p"))
+      {
+        score += game.pickupPrize();
+      }
         // invalid command: lose 5 points
         else
         {
