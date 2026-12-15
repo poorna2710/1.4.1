@@ -104,6 +104,18 @@ public class EscapeRoom
         System.out.println("steps=" + game.getSteps()); // show the steps
         score += game.replay(); // reset board
       }
+		// quit: end the game loop
+        else if (input.equals("quit") || input.equals("q"))
+        {
+          play = false;
+        }
+        // help: show all commands, score does not change
+        else if (input.equals("help") || input.equals("?"))
+        {
+          System.out.println("right (r), left (l), up (u), down (d)");
+          System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
+          System.out.println("pickup (p), replay, quit (q), help (?)");
+        }
       // Jump two spaces
       else if (input.equals("jump") || input.equals("jr"))
       {
