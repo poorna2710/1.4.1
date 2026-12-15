@@ -153,7 +153,12 @@ public class EscapeRoom
           score++; // add a point
         }
       }
-
+        // invalid command: lose 5 points
+        else
+        {
+          score -= 5;
+          System.out.println("Invalid command. Type help to see the commands.");
+        }
       // Show the score
       System.out.println("score=" + score);
     }
