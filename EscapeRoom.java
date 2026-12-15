@@ -156,9 +156,6 @@ public class EscapeRoom
 
       // Show the score
       System.out.println("score=" + score);
-    
-      /* uncomment when user quits */
-      // play = false;
     }
 
     score += game.endGame();
